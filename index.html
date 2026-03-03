@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Join Marcus SMP</title>
+  <style>
+    body { font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; margin:0; background:#0b1220; color:#e7eefc; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 28px 18px; }
+    .card { background:#111a2e; border:1px solid #24304d; border-radius: 16px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    h1 { font-size: 22px; margin: 0 0 10px; }
+    p { margin: 10px 0; color:#cbd7f5; line-height: 1.4; }
+    .row { display:flex; gap:10px; flex-wrap: wrap; margin-top: 14px; }
+    .box { flex: 1 1 260px; background:#0c1427; border:1px solid #24304d; border-radius: 14px; padding: 14px; }
+    code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size: 14px; color:#fff; }
+    .big { font-size: 16px; }
+    button { background:#2b59ff; border:none; color:white; padding:12px 14px; border-radius:12px; font-weight:700; cursor:pointer; }
+    button:active { transform: translateY(1px); }
+    .muted { font-size: 13px; color:#aab7db; }
+    ol { margin: 8px 0 0 18px; }
+    li { margin: 6px 0; }
+    .toast { margin-top: 10px; min-height: 20px; color:#bff2d4; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Join Marcus SMP (Bedrock)</h1>
+    <p>Tap <b>Copy</b>, then open Minecraft → <b>Play</b> → <b>Servers</b> → <b>Add Server</b> and paste.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="box">
+          <div class="muted">Server Address</div>
+          <code class="big" id="host">marcusminecraftserver.duckdns.org</code>
+        </div>
+        <div class="box">
+          <div class="muted">Port</div>
+          <code class="big" id="port">19132</code>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="copyBtn">Copy Address + Port</button>
+      </div>
+
+      <div class="toast" id="toast"></div>
+
+      <p class="muted"><b>iPhone steps:</b></p>
+      <ol>
+        <li>Tap <b>Copy Address + Port</b></li>
+        <li>Open <b>Minecraft</b></li>
+        <li>Play → Servers → Add Server</li>
+        <li>Paste Address, set Port to <b>19132</b>, Save</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    const host = document.getElementById('host').textContent.trim();
+    const port = document.getElementById('port').textContent.trim();
+    const toast = document.getElementById('toast');
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = `Address: ${host}\nPort: ${port}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        toast.textContent = "Copied! Open Minecraft and paste it.";
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast.textContent = "Copied! Open Minecraft and paste it.";
+      }
+    });
+  </script>
+</body>
+</html>
